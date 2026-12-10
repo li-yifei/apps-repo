@@ -1,0 +1,25 @@
+title: SSH Rescue
+iconUri: https://raw.githubusercontent.com/li-yifei/webos-ssh-rescue/main/app/icon130.png
+manifestUrl: https://github.com/li-yifei/webos-ssh-rescue/releases/latest/download/io.github.li-yifei.sshrescue.manifest.json
+category: system
+pool: main
+shortDescription: Emergency root SSH recovery and USB key manager for rooted webOS TVs
+requirements:
+  webosRelease: '>=4.0'
+screenshots:
+  - url: https://raw.githubusercontent.com/li-yifei/webos-ssh-rescue/main/docs/screenshots/main.png
+    caption: Main status view showing LAN/Tailscale IPs, Dropbear SSH state, and installed authorized_keys fingerprints
+  - url: https://raw.githubusercontent.com/li-yifei/webos-ssh-rescue/main/docs/screenshots/temp-password.png
+    caption: Active 10-minute temporary root password banner with live auto-lock countdown
+description: |
+  Emergency root SSH recovery and USB `authorized_keys` manager for rooted webOS TVs running Homebrew Channel.
+
+  If password login is disabled on your TV (`root:*:` in `/etc/shadow`) and you lose your SSH private key or switch computers, **SSH Rescue** lets you restore root SSH access directly from the TV using only your remote control.
+
+  ### Features
+
+  * **10-Minute Temporary Root Password:** Generates an 8-character unambiguous password (`$6$` SHA-512 crypt in pure Node.js) and bind-mounts it over `/etc/shadow` in RAM without modifying flash storage. Automatically revokes after 10 minutes—even if the app is closed—or on reboot.
+  * **USB SSH Public Key Import:** Imports `authorized_keys` and `*.pub` files from mounted USB drives (drive root, `.ssh/`, or `ssh/`), validating RFC 4253 key headers, rejecting symlinks and command options, deduplicating entries, and saving an `authorized_keys.bak` backup.
+  * **On-Screen Key Inspector:** View installed key comments, algorithms, and `SHA256:...` fingerprints, remove stale keys with two-step D-Pad confirmation, or restore from backup.
+  * **SSH & Last-Resort Telnet Controls:** View LAN and Tailscale/VPN IPv4 addresses, toggle Homebrew Channel SSH boot autostart, restart Dropbear on port 22, or toggle emergency Telnet (port 23).
+  * **Clean Uninstall:** Installs zero `init.d` startup scripts or persistent Luna role files; includes a one-click **Reset All Rescue Overrides** action to clear any active temporary mount or Telnet daemon before exiting or uninstalling.
